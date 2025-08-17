@@ -1,0 +1,50 @@
+# Melhorias Aplicadas - Projeto Star Wars
+
+Este documento lista as melhorias e funcionalidades extras implementadas além dos requisitos obrigatórios do projeto.
+
+---
+
+## ✅ Features Extras Criadas
+
+1. **Suporte a múltiplos idiomas (Português e Inglês)**
+   - O sistema permite alternar entre os idiomas via seletor na interface.
+   - Os dados da API são traduzidos dinamicamente no backend.
+
+2. **Busca por nome de filme**
+   - Implementada via endpoint `/buscar.php`.
+   - Permite localizar filmes por palavras-chave, com suporte a acentos e letras maiúsculas/minúsculas.
+
+3. **Interface responsiva com cards interativos**
+   - Layout adaptado para dispositivos móveis usando Bootstrap 5.
+   - Cards com hover, botões de ação e navegação fluida entre telas.
+
+---
+
+## 🧠 Melhorias Técnicas Adicionais
+
+- **Cálculo preciso da idade dos filmes**
+  - Realizado no backend em anos, meses e dias com base na data atual.
+
+- **Sistema de logs extensível**
+  - Cada requisição à API é registrada com data/hora e descrição.
+  - Preparado para registrar IP, user-agent e tipo de acesso futuramente.
+
+- **Arquitetura MVC modular**
+  - Separação clara entre Model, View e Controller.
+  - Facilita manutenção, testes e escalabilidade do projeto.
+
+- **Tratamento de erros e mensagens amigáveis**
+  - Respostas padronizadas para erros 404, 500 e buscas sem resultado.
+  - Mensagens adaptadas ao idioma selecionado.
+
+- **Documentação completa**
+  - Arquivo `api-documentacao.txt` detalha todos os endpoints, parâmetros e exemplos.
+  - Instruções de instalação e uso incluídas.
+
+- **Organização de código e reusabilidade**
+  - Classes reutilizáveis para conexão com banco, requisições à SWAPI e logging.
+  - Código limpo, comentado e orientado a objetos.
+
+---
+
+Essas melhorias foram pensadas para tornar o projeto mais robusto, acessível e profissional, superando as expectativas do cliente.

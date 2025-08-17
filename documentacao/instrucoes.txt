@@ -1,0 +1,76 @@
+# Instruções de Instalação - Projeto Star Wars
+
+Este documento descreve os passos necessários para instalar e executar o projeto Star Wars localmente.
+
+---
+
+## 🧰 Requisitos
+
+- PHP 7.4 instalado
+- Servidor Apache ou similar (XAMPP, WAMP, Laragon, etc.)
+- MySQL 5.7+ ou MariaDB
+- Navegador moderno (Chrome, Firefox, Edge)
+- Editor de código (VS Code recomendado)
+
+---
+
+## 📦 Passo a Passo de Instalação
+
+1. **Clone ou extraia o projeto**
+   - Extraia o conteúdo do arquivo `.zip` enviado para uma pasta acessível pelo seu servidor local.
+   - Exemplo: `C:/xampp/htdocs/starwars`
+
+2. **Importe o banco de dados**
+   - Abra o phpMyAdmin ou outro gerenciador MySQL.
+   - Crie um banco de dados com o nome: `starwars`
+   - Importe o arquivo `database.sql` localizado na raiz do projeto.
+
+3. **Configure o acesso ao banco**
+   - Abra o arquivo `config.php` localizado na pasta `config/`
+   - Atualize os dados de conexão conforme seu ambiente:
+     ```php
+     return [
+       'db' => [
+         'host' => 'localhost',
+         'dbname' => 'starwars',
+         'user' => 'root',
+         'pass' => ''
+       ]
+     ];
+     ```
+
+4. **Inicie o servidor**
+   - Se estiver usando XAMPP, inicie o Apache e o MySQL.
+   - Acesse o projeto via navegador:
+     ```
+     http://localhost/starwars/
+     ```
+
+---
+
+## 🚀 Como Usar
+
+- A página inicial exibe o catálogo de filmes ordenados por data de lançamento.
+- Clique em qualquer filme para visualizar os detalhes completos.
+- Use o seletor de idioma para alternar entre Português e Inglês.
+- Utilize a barra de busca para encontrar filmes por nome.
+
+---
+
+## 🔗 Endpoints da API Local
+
+- `/api/filmes.php` → Lista todos os filmes
+- `/api/filmes.php?id={id}` → Detalhes de um filme
+- `/api/filmes/buscar.php?nome={nome}` → Busca por nome
+
+---
+
+## 🛠️ Observações
+
+- A idade dos filmes é calculada no backend em tempo real.
+- Todas as interações com a API são registradas na tabela `logs`.
+- O projeto segue o padrão MVC e está estruturado para fácil manutenção.
+
+---
+
+Em caso de dúvidas, consulte o arquivo `api-documentacao.txt` ou entre em contato com o desenvolvedor.

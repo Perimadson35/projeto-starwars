@@ -1,0 +1,162 @@
+# Documentação da API - Projeto Star Wars
+
+Esta API fornece informações sobre os filmes da saga Star Wars, incluindo título, diretor, data de lançamento, personagens, planetas e sinopse. Ela foi desenvolvida em PHP com integração à SWAPI e suporte a múltiplos idiomas. O projeto também inclui uma interface web responsiva e um sistema de busca local via banco de dados.
+
+---
+
+Tecnologias Utilizadas:
+- Backend: PHP 8+, PDO
+- Frontend: HTML, CSS, Bootstrap 5, JavaScript, jQuery
+- Banco de Dados: MySQL
+- API Externa: SWAPI (https://swapi.dev/)
+- Arquitetura: MVC modular
+- Formato de resposta: JSON
+- Idiomas suportados: Português (pt) e Inglês (en)
+
+---
+
+Endpoints Disponíveis
+
+1. Listar todos os filmes
+- Método: GET
+- URL: /api/filmes.php
+- Parâmetros opcionais:
+  - lang: Define o idioma da resposta (pt ou en). Padrão: en
+- Descrição: Retorna uma lista com todos os filmes da saga Star Wars.
+- Exemplo:
+  GET /api/filmes.php?lang=pt
+- Resposta:
+[
+  {
+    "episode_id": 1,
+    "titulo": "A Ameaça Fantasma",
+    "title": "The Phantom Menace",
+    "diretor": "George Lucas",
+    "director": "George Lucas",
+    "release_date": "1999-05-19"
+  }
+]
+
+---
+
+2. Buscar filme por ID
+- Método: GET
+- URL: /api/filmes.php?id={episode_id}
+- Parâmetros:
+  - id: Número do episódio (1 a 6)
+  - lang: Idioma da resposta (pt ou en)
+- Descrição: Retorna os dados completos de um filme específico.
+- Exemplo:
+  GET /api/filmes.php?id=3&lang=pt
+- Resposta:
+{
+  "episode_id": 3,
+  "titulo": "A Vingança dos Sith",
+  "title": "Revenge of the Sith",
+  "diretor": "George Lucas",
+  "director": "George Lucas",
+  "release_date": "2005-05-19",
+  "characters": ["Anakin Skywalker", "Obi-Wan Kenobi"],
+  "planets": ["Coruscant", "Mustafar"],
+  "opening_crawl": "...",
+  "idade": "19 anos, 2 meses, 5 dias"
+}
+
+---
+
+3. Buscar filmes por nome
+- Método: GET
+- URL: /api/filmes/buscar.php
+- Parâmetros:
+  - nome: Parte do nome do filme (case-insensitive)
+- Descrição: Retorna filmes que contenham o nome informado.
+- Exemplo:
+  GET /api/filmes/buscar.php?nome=esperança
+- Resposta:
+[
+  {
+    "episode_id": 4,
+    "titulo": "Uma Nova Esperança",
+    "title": "A New Hope",
+    "diretor": "George Lucas",
+    "director": "George Lucas",
+    "release_date": "1977-01-01"
+  }
+]
+
+---
+
+Mensagens de Erro
+
+Código | Mensagem                  | Causa Possível
+------ | ------------------------- | -------------------------------
+404    | Filme não encontrado      | ID inválido ou inexistente
+500    | Erro ao buscar filmes     | Falha na conexão com o banco
+200    | [] (array vazio)          | Nenhum filme corresponde à busca
+
+---
+
+Lógica de Negócio:
+- A API consome dados da SWAPI e os enriquece com traduções e cálculos locais.
+- A idade do filme é calculada dinamicamente com base na data atual.
+- Os nomes de personagens e planetas são resolvidos via chamadas individuais à SWAPI.
+- O idioma afeta os campos titulo, diretor, sinopse e mensagens de erro.
+- A busca local é feita diretamente no banco de dados, com suporte a acentos e letras maiúsculas/minúsculas.
+
+---
+
+Estrutura do Banco de Dados
+
+Tabela: filmes
+- id: INT
+- titulo: VARCHAR(255)
+- diretor: VARCHAR(255)
+- ano: INT
+
+Tabela: logs
+- id: INT
+- data_hora: DATETIME
+- solicitacao: TEXT
+
+---
+
+Componentes Internos
+
+- Database.php: Gerencia a conexão PDO com o banco de dados.
+- Logger.php: Registra acessos e requisições na tabela logs.
+- SwapiService.php: Faz requisições à SWAPI e calcula idade dos filmes.
+- FilmController.php: Controlador principal que decide entre resposta JSON ou HTML.
+- Router.php: Gerencia rotas da aplicação.
+- buscar.php: Realiza buscas no banco de dados local por nome de filme.
+
+---
+
+Interface Web
+
+- Página principal: index.php
+  Exibe os filmes em cards com busca dinâmica e seletor de idioma.
+
+- Página de detalhes: detalhes.php
+  Mostra informações completas de um filme, incluindo sinopse traduzida, personagens e planetas.
+
+---
+
+Exemplo de Configuração (config.php)
+
+return [
+  'db' => [
+    'host' => 'localhost',
+    'dbname' => 'starwars',
+    'user' => 'root',
+    'pass' => ''
+  ]
+];
+
+---
+
+Observações Finais:
+- A API é pública e pode ser consumida por qualquer frontend.
+- Requisições à SWAPI são feitas em tempo real, podendo impactar o tempo de resposta.
+- O sistema de logs pode ser expandido para registrar IP, user-agent e tipo de acesso.
+- O projeto está preparado para internacionalização e pode ser facilmente adaptado para outros idiomas.
+- A interface web é responsiva e compatível com dispositivos móveis.

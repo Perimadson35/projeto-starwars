@@ -1,0 +1,4 @@
+DELETE /personagens/1
+
+
+curl -X DELETE http://localhost:3000/personagens/1

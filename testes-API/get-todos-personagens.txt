@@ -1,0 +1,4 @@
+GET /personagens
+
+
+curl http://localhost:3000/personagens
